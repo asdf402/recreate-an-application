@@ -9,4 +9,8 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Include="Models\.gitkeep" />
+  </ItemGroup>
+
 </Project>
