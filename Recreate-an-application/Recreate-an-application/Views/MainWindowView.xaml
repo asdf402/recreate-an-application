@@ -26,33 +26,33 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="auto" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="auto" />
         </Grid.RowDefinitions>
 
         <TabControl Margin="10">
             <TabItem Header="Personal data">
                 <Grid>
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    
+
                     <GroupBox
                         Grid.Row="0"
-                        Margin="20, 20, 20, 10"
+                        Margin="20,20,20,10"
                         Background="LightGray"
                         BorderBrush="Black">
 
                         <GroupBox.HeaderTemplate>
                             <DataTemplate>
                                 <Border
-                                    BorderThickness="0.9"
-                                    BorderBrush="Black"
+                                    Padding="9,1,9,1"
                                     Background="White"
-                                    CornerRadius="9"
-                                    Padding="9, 1, 9, 1">
-                                    <TextBlock
-                                    Text="Identification"
-                                    />
+                                    BorderBrush="Black"
+                                    BorderThickness="0.9"
+                                    CornerRadius="9">
+                                    <TextBlock Text="Identification" />
                                 </Border>
                             </DataTemplate>
                         </GroupBox.HeaderTemplate>
@@ -60,52 +60,52 @@
                         <Grid Margin="10">
 
                             <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
 
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
 
                             <Label
                                 Grid.Row="0"
                                 Grid.Column="0"
-                                Content="First name:"/>
+                                Content="First name:" />
                             <TextBox
                                 Grid.Row="0"
                                 Grid.Column="1"
-                                Margin="5,0,0,5"/>
+                                Margin="5,0,0,5"
+                                Text="{Binding FirstName}" />
 
                             <Label
                                 Grid.Row="1"
                                 Grid.Column="0"
-                                Content="Last name:"/>
+                                Content="Last name:" />
                             <TextBox
                                 Grid.Row="1"
                                 Grid.Column="1"
-                                Margin="5, 5, 0, 0"/>
+                                Margin="5,5,0,0"
+                                Text="{Binding LastName}" />
                         </Grid>
                     </GroupBox>
-                    
+
                     <GroupBox
                         Grid.Row="1"
-                        Margin="20, 10, 20, 20"
+                        Margin="20,10,20,10"
                         Background="LightGray"
                         BorderBrush="Black">
 
                         <GroupBox.HeaderTemplate>
                             <DataTemplate>
                                 <Border
-                                    BorderThickness="0.9"
-                                    BorderBrush="Black"
+                                    Padding="9,1,9,1"
                                     Background="White"
-                                    CornerRadius="9"
-                                    Padding="9, 1, 9, 1">
-                                    <TextBlock
-                                    Text="Other data"
-                                    />
+                                    BorderBrush="Black"
+                                    BorderThickness="0.9"
+                                    CornerRadius="9">
+                                    <TextBlock Text="Other data" />
                                 </Border>
                             </DataTemplate>
                         </GroupBox.HeaderTemplate>
@@ -113,50 +113,65 @@
                         <Grid Margin="10">
 
                             <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
 
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
 
                             <Label
                                 Grid.Row="0"
                                 Grid.Column="0"
-                                Content="Birthday:"/>
+                                Content="Birthday:" />
                             <DatePicker
                                 Grid.Row="0"
                                 Grid.Column="1"
                                 Grid.ColumnSpan="2"
-                                Margin="5,0,0,5"/>
+                                Margin="5,0,0,5"
+                                Text="{Binding BirthdayDate}" />
 
                             <Label
                                 Grid.Row="1"
                                 Grid.Column="0"
-                                Content="Height/cm:"/>
+                                Content="Height/cm:" />
                             <Slider
+                                x:Name="HeightSlider"
                                 Grid.Row="1"
                                 Grid.Column="1"
-                                x:Name="HeightSlider"
-                                Margin="5, 5, 0, 0"
+                                Margin="5,5,0,0"
+                                Maximum="300"
                                 Minimum="0"
-                                Maximum="300"/>
+                                Value="{Binding HeightCm}" />
                             <Label
                                 Grid.Row="1"
                                 Grid.Column="2"
-                                Content="{
-                                    Binding ElementName=HeightSlider,
-                                    Path=Value}"
-                                ContentStringFormat="{}{0:F0} cm"/>
+                                Content="{Binding ElementName=HeightSlider, Path=Value}"
+                                ContentStringFormat="{}{0:F0} cm" />
                         </Grid>
                     </GroupBox>
 
-                    <GroupBox>
-                        
-                    </GroupBox>
+                    <StackPanel
+                        Grid.Row="2"
+                        HorizontalAlignment="Right"
+                        Orientation="Horizontal">
+
+                        <Button
+                            Margin="20,20,10,20"
+                            Padding="15,5,15,5"
+                            Command="{Binding LoadButton_Command}"
+                            Content="Load" />
+
+                        <Button
+                            Margin="10,20,20,20"
+                            Padding="15,5,15,5"
+                            Command="{Binding SaveButton_Command}"
+                            Content="Save" />
+
+                    </StackPanel>
                 </Grid>
             </TabItem>
 

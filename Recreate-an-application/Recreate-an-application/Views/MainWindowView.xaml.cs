@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using Recreate_an_application.ViewModels;
+using System.Windows;
 
 namespace Recreate_an_application
 {
@@ -10,6 +11,8 @@ namespace Recreate_an_application
         public MainWindow()
         {
             InitializeComponent();
+
+            DataContext = new MainWindowViewModel();
         }
     }
 }
