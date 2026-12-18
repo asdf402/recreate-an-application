@@ -76,14 +76,13 @@ namespace Recreate_an_application.ViewModels
             }
         }
 
-        public ICommand SaveButton_Command { get; }
+        public ICommand SaveButton_Command3 { get; }
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public MainWindowViewModel(PersonRepository personRepository, ICommand RelayCommand)
+        public MainWindowViewModel(PersonRepository personRepository)
         {
             this.personRepository = personRepository;
-            this.save
         }
 
         protected virtual void OnPropertyChanged(string propertyName)
@@ -114,6 +113,11 @@ namespace Recreate_an_application.ViewModels
         }
 
         public void RemoveButton_Command()
+        {
+
+        }
+
+        public void SelectFile_Command()
         {
 
         }

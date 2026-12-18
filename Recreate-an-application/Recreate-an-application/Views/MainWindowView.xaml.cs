@@ -12,7 +12,7 @@ namespace Recreate_an_application
         {
             InitializeComponent();
 
-            DataContext = new MainWindowViewModel();
+            DataContext = new MainWindowViewModel(new Repository.PersonRepository());
         }
     }
 }
